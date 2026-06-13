@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fujiwa - Nước Ion Kiềm Cao Cấp</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9', // Sky blue 500
+                        primary_dark: '#0284c7', // Sky blue 600
+                        secondary: '#0f172a', // Slate 900
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.6), rgba(14, 165, 233, 0.4)), url('https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .page-header-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Toast Animation */
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-animate {
+            animation: slideInUp 0.3s ease-out forwards;
+        }
+        .toast-leave {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="app.showPage('home')">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white">
+                        <i class="fa-solid fa-droplet text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-secondary tracking-tight">FUJIWA<span class="text-primary">.</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="app.showPage('home')" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors" data-target="home">Trang chủ</button>
+                    <button onclick="app.showPage('products')" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors" data-target="products">Sản phẩm</button>
+                    <button onclick="app.showPage('contact')" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors" data-target="contact">Liên hệ</button>
+                    <button onclick="app.showPage('products')" class="bg-primary hover:bg-primary_dark text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Đặt Hàng
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none p-2" onclick="app.toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="app.showPage('home'); app.toggleMobileMenu()" class="nav-link-mobile w-full text-left block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50 rounded-md" data-target="home">Trang chủ</button>
+                <button onclick="app.showPage('products'); app.toggleMobileMenu()" class="nav-link-mobile w-full text-left block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50 rounded-md" data-target="products">Sản phẩm</button>
+                <button onclick="app.showPage('contact'); app.toggleMobileMenu()" class="nav-link-mobile w-full text-left block px-3 py-3 text-base font-medium text-gray-700 hover:text-primary hover:bg-blue-50 rounded-md" data-target="contact">Liên hệ</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow pt-20">
+
+        <!-- ========================================== -->
+        <!-- WEBSITE CON 1: TRANG CHỦ                   -->
+        <!-- ========================================== -->
+        <div id="page-home" class="page-view">
+            <!-- Hero Section -->
+            <section class="hero-bg relative h-[90vh] flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900/40"></div>
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-100 border border-blue-400/30 font-medium text-sm mb-6 backdrop-blur-md">
+                        Công nghệ Nhật Bản 100%
+                    </span>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                        Sức Khỏe Bắt Đầu Từ <br/><span class="text-primary">Nguồn Nước Tốt</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto drop-shadow-md">
+                        Nước ion kiềm cao cấp Fujiwa giúp thanh lọc cơ thể, trung hòa axit dư thừa, bổ sung vi khoáng thiết yếu cho cả gia đình.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="app.showPage('products')" class="bg-primary hover:bg-primary_dark text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-primary/50 flex items-center justify-center gap-2">
+                            Khám Phá Sản Phẩm <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section (Home Preview) -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-center gap-12">
+                        <div class="lg:w-1/2 relative">
+                            <div class="absolute inset-0 bg-primary transform translate-x-4 translate-y-4 rounded-2xl -z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=2036&auto=format&fit=crop" alt="Nước tinh khiết" class="rounded-2xl shadow-xl w-full h-auto object-cover aspect-video lg:aspect-square">
+                            
+                            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-primary text-xl">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">Đạt chuẩn</p>
+                                    <p class="text-sm text-gray-500">ISO 22000:2018</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lg:w-1/2 space-y-6">
+                            <h4 class="text-primary font-bold uppercase tracking-wider text-sm">Về Nước Fujiwa</h4>
+                            <h2 class="text-3xl md:text-4xl font-bold text-secondary leading-tight">Món Quà Vô Giá <br>Từ Công Nghệ Nhật Bản</h2>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Fujiwa không chỉ là nước uống thông thường. Được sản xuất trên dây chuyền tự động hoàn toàn công nghệ Nhật Bản, nước ion kiềm Fujiwa mang lại giải pháp chăm sóc sức khỏe toàn diện từ sâu bên trong.
+                            </p>
+                            
+                            <ul class="space-y-4 mt-8">
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 text-primary"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Tính Kiềm Tự Nhiên (pH 8.5 - 9.0+)</h5>
+                                        <p class="text-gray-600">Giúp trung hòa axit dư thừa trong cơ thể.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 text-primary"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Cụm Phân Tử Nước Siêu Nhỏ</h5>
+                                        <p class="text-gray-600">Thẩm thấu cực nhanh, thanh lọc cơ thể hiệu quả.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 text-primary"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800">Giàu Hydrogen & Vi Khoáng</h5>
+                                        <p class="text-gray-600">Chống oxy hóa, cung cấp Canxi, Magie, Kali tự nhiên.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- WEBSITE CON 2: SẢN PHẨM                    -->
+        <!-- ========================================== -->
+        <div id="page-products" class="page-view hidden">
+            <!-- Page Header -->
+            <div class="page-header-bg py-24 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Sản Phẩm Fujiwa</h1>
+                <p class="text-blue-100 text-lg max-w-2xl mx-auto px-4">Khám phá các dòng sản phẩm nước ion kiềm cao cấp, phù hợp cho mọi nhu cầu sinh hoạt, thể thao và gia đình.</p>
+            </div>
+
+            <!-- Products Grid Section -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Filters -->
+                    <div class="flex justify-center mb-12 space-x-4 overflow-x-auto pb-4">
+                        <button class="px-6 py-2 bg-primary text-white rounded-full font-medium shadow">Tất cả</button>
+                        <button class="px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full font-medium border border-gray-200">Chai cá nhân</button>
+                        <button class="px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full font-medium border border-gray-200">Bình gia đình</button>
+                    </div>
+
+                    <!-- Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-container">
+                        <!-- Product cards will be injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- WEBSITE CON 3: LIÊN HỆ & HỖ TRỢ            -->
+        <!-- ========================================== -->
+        <div id="page-contact" class="page-view hidden">
+            <!-- Page Header -->
+            <div class="page-header-bg py-24 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Liên Hệ Với Chúng Tôi</h1>
+                <p class="text-blue-100 text-lg max-w-2xl mx-auto px-4">Chúng tôi luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của bạn về sản phẩm và chính sách đại lý.</p>
+            </div>
+
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Contact Info -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-secondary mb-6">Thông Tin Liên Hệ</h3>
+                            <p class="text-gray-600 mb-8 leading-relaxed">
+                                Công ty TNHH Fujiwa Việt Nam tự hào mang đến nguồn nước ion kiềm chất lượng nhất từ công nghệ 100% Nhật Bản. Quý khách có nhu cầu mua hàng, hợp tác đại lý xin vui lòng liên hệ:
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-blue-50 text-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-location-dot text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800 text-lg">Địa chỉ Nhà Máy</h5>
+                                        <p class="text-gray-600">Xã Tân Phú Trung, Huyện Củ Chi, TP. Hồ Chí Minh</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-blue-50 text-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-phone text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800 text-lg">Hotline Toàn Quốc</h5>
+                                        <p class="text-gray-600 text-xl font-medium text-primary">1900 xxxx</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-blue-50 text-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-envelope text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-gray-800 text-lg">Email</h5>
+                                        <p class="text-gray-600">info@fujiwavietnam.com.vn</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+                            <h3 class="text-2xl font-bold text-secondary mb-6">Gửi Tin Nhắn</h3>
+                            <form onsubmit="app.handleFormSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Họ và Tên</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Nhập tên của bạn">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Nhập số điện thoại">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nội dung</label>
+                                    <textarea rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Bạn cần tư vấn về vấn đề gì?"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-primary hover:bg-primary_dark text-white font-bold py-3 px-4 rounded-lg transition-colors shadow-md">
+                                    Gửi Yêu Cầu
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary pt-16 pb-8 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white">
+                            <i class="fa-solid fa-droplet text-xl"></i>
+                        </div>
+                        <span class="font-bold text-2xl text-white tracking-tight">FUJIWA<span class="text-primary">.</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Sức khỏe tốt bắt nguồn từ thói quen uống nước đúng cách với nguồn nước ion kiềm chất lượng cao.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary text-white transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Liên Kết Nhanh</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="app.showPage('home')" class="hover:text-primary transition-colors">Trang chủ</button></li>
+                        <li><button onclick="app.showPage('products')" class="hover:text-primary transition-colors">Sản phẩm</button></li>
+                        <li><button onclick="app.showPage('contact')" class="hover:text-primary transition-colors">Liên hệ</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Hỗ Trợ Khách Hàng</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-primary transition-colors">Chính sách giao hàng</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Câu hỏi thường gặp</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Tuyển đại lý</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Bản Tin</h4>
+                    <p class="text-gray-400 mb-4">Đăng ký để nhận ưu đãi mới nhất từ Fujiwa.</p>
+                    <form onsubmit="app.handleSubscribe(event)" class="flex">
+                        <input type="email" required placeholder="Email của bạn" class="w-full px-4 py-2 rounded-l-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-primary">
+                        <button type="submit" class="bg-primary hover:bg-primary_dark px-4 py-2 rounded-r-lg text-white transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2023 Fujiwa Vietnam. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-white">Điều khoản dịch vụ</a>
+                    <a href="#" class="hover:text-white">Bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3"></div>
+
+    <script>
+        const app = {
+            // Mock Data for Products
+            products: [
+                { id: 1, name: "Nước Ion Kiềm Fujiwa 300ml", volume: "Thùng 24 Chai", price: "120.000đ", img: "https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=1974&auto=format&fit=crop" },
+                { id: 2, name: "Nước Ion Kiềm Fujiwa 450ml", volume: "Thùng 24 Chai", price: "160.000đ", img: "https://images.unsplash.com/photo-1523362628745-0c100150b504?q=80&w=2036&auto=format&fit=crop" },
+                { id: 3, name: "Nước Ion Kiềm Fujiwa 680ml", volume: "Thùng 20 Chai", price: "185.000đ", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1974&auto=format&fit=crop" },
+                { id: 4, name: "Nước Ion Kiềm Fujiwa 1250ml", volume: "Thùng 12 Chai", price: "190.000đ", img: "https://images.unsplash.com/photo-1606041011872-59659ceb7eb8?q=80&w=2069&auto=format&fit=crop" },
+                { id: 5, name: "Nước Ion Kiềm Fujiwa 6 Lít", volume: "Thùng 2 Bình", price: "150.000đ", img: "https://images.unsplash.com/photo-1623871465223-388d7dfbf79b?q=80&w=2070&auto=format&fit=crop" },
+                { id: 6, name: "Bình Vòi Fujiwa 19 Lít", volume: "Bình Lớn", price: "95.000đ", img: "https://images.unsplash.com/photo-1579738012674-3252daaa9321?q=80&w=1980&auto=format&fit=crop" }
+            ],
+
+            init: function() {
+                this.renderProducts();
+                // Bắt sự kiện scroll để đổi màu navbar
+                window.addEventListener('scroll', () => {
+                    const nav = document.getElementById('navbar');
+                    if (window.scrollY > 20) {
+                        nav.classList.add('shadow-md');
+                    } else {
+                        nav.classList.remove('shadow-md');
+                    }
+                });
+                
+                // Mặc định load trang chủ
+                this.showPage('home');
+            },
+
+            // Quản lý việc chuyển đổi 3 website con (Views)
+            showPage: function(pageId) {
+                // 1. Ẩn tất cả các trang
+                const pages = document.querySelectorAll('.page-view');
+                pages.forEach(page => page.classList.add('hidden'));
+
+                // 2. Hiển thị trang được chọn
+                const targetPage = document.getElementById('page-' + pageId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                // 3. Cập nhật trạng thái active trên thanh menu
+                const allLinks = document.querySelectorAll('.nav-link, .nav-link-mobile');
+                allLinks.forEach(link => {
+                    link.classList.remove('text-primary', 'font-bold');
+                    if (link.getAttribute('data-target') === pageId) {
+                        link.classList.add('text-primary', 'font-bold');
+                    }
+                });
+
+                // 4. Cuộn lên đầu trang
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            toggleMobileMenu: function() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            },
+
+            renderProducts: function() {
+                const container = document.getElementById('product-container');
+                container.innerHTML = '';
+                
+                this.products.forEach(p => {
+                    const card = `
+                        <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border border-gray-100 flex flex-col">
+                            <div class="h-64 overflow-hidden relative">
+                                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                                <div class="absolute top-4 right-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                                    Mới
+                                </div>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-500 mb-1">${p.volume}</p>
+                                    <h3 class="text-xl font-bold text-secondary mb-2">${p.name}</h3>
+                                    <p class="text-2xl font-bold text-primary mb-6">${p.price}</p>
+                                </div>
+                                <button onclick="app.addToCart('${p.name}')" class="w-full py-3 rounded-xl border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-cart-plus"></i> Đặt Mua Ngay
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML += card;
+                });
+            },
+
+            // Thay thế alert() bằng Toast Notification
+            showToast: function(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                
+                const icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-green-500 text-xl"></i>' : '<i class="fa-solid fa-circle-info text-blue-500 text-xl"></i>';
+                
+                toast.className = `bg-white px-6 py-4 rounded-xl shadow-xl border-l-4 border-${type === 'success' ? 'green' : 'blue'}-500 flex items-center gap-4 toast-animate`;
+                toast.innerHTML = `
+                    ${icon}
+                    <p class="text-gray-800 font-medium">${message}</p>
+                `;
+                
+                container.appendChild(toast);
+                
+                // Tự động xóa sau 3s
+                setTimeout(() => {
+                    toast.classList.replace('toast-animate', 'toast-leave');
+                    setTimeout(() => {
+                        if (container.contains(toast)) {
+                            container.removeChild(toast);
+                        }
+                    }, 300); // thời gian chờ animation fadeOut
+                }, 3000);
+            },
+
+            addToCart: function(productName) {
+                this.showToast(`Đã thêm <b>${productName}</b> vào giỏ hàng!`, 'success');
+            },
+
+            handleFormSubmit: function(e) {
+                e.preventDefault();
+                this.showToast('Cảm ơn bạn! Yêu cầu của bạn đã được gửi thành công.', 'success');
+                e.target.reset();
+            },
+            
+            handleSubscribe: function(e) {
+                e.preventDefault();
+                this.showToast('Đăng ký nhận bản tin thành công!', 'success');
+                e.target.reset();
+            }
+        };
+
+        // Khởi chạy ứng dụng
+        window.onload = () => {
+            app.init();
+        };
+    </script>
+</body>
+</html>
